@@ -8,6 +8,24 @@ import AddArtistForm from "./components/AddArtistForm";
 
 const featuredNames = ["The Illusionz", "0nce0nFire"];
 
+const particleStyles = Array.from({ length: 100 }, (_, index) => {
+  // Offset one particle within each cell to cover the viewport without a grid pattern.
+  const column = index % 10;
+  const row = Math.floor(index / 10);
+  const angle = (((index * 37) % 100) / 100) * 2 * Math.PI;
+  const distance = 16 + ((index * 13) % 23);
+
+  return {
+    "--left": `${column * 10 + 1 + ((index * 47) % 79) / 10}%`,
+    "--top": `${row * 10 + 1 + ((index * 31) % 83) / 10}%`,
+    "--size": `${1.5 + ((index * 3) % 5) * 0.5}px`,
+    "--duration": `${16 + ((index * 7) % 17)}s`,
+    "--delay": `-${((index * 149) % 6300) / 100}s`,
+    "--drift-x": `${Math.round(Math.cos(angle) * distance)}px`,
+    "--drift-y": `${Math.round(Math.sin(angle) * distance)}px`,
+  };
+});
+
 function App() {
   const { data: artists, loading, error, addRow } = useTable("artists");
   const [search, setSearch] = useState("");
@@ -96,27 +114,21 @@ function App() {
 
   return (
     <div className="app">
+      <div className="pulse-background" aria-hidden="true" />
       <div className="pulse-particles" aria-hidden="true">
-        {Array.from({ length: 36 }, (_, index) => (
-          <span
-            key={index}
-            style={{
-              "--left": `${(index * 37) % 100}%`,
-              "--top": `${(index * 23) % 100}%`,
-              "--duration": `${14 + (index % 9) * 2}s`,
-              "--delay": `${-index * 1.7}s`,
-              "--size": `${2 + (index % 3)}px`,
-            }}
-          />
+        {particleStyles.map((style, index) => (
+          <span key={index} style={style} />
         ))}
       </div>
 
       <header className="pulse-hero">
         <h1>
           <img
-            src="/images/pulse-hero.png"
+            src="/images/pulse-logo-transparent.png"
             alt="PULSE"
             className="pulse-hero-logo"
+            width="1774"
+            height="887"
           />
         </h1>
         <p>Bring Music To Your Life.</p>

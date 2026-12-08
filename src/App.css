@@ -126,12 +126,34 @@ body {
   isolation: isolate;
 }
 
+.pulse-background,
 .pulse-particles {
   position: fixed;
   inset: 0;
+  pointer-events: none;
+}
+
+.pulse-background {
+  z-index: -2;
+  background:
+    linear-gradient(180deg, #02060766, #020607bd 32rem),
+    #020607 url("/images/pulse-bg.png") center / cover no-repeat;
+}
+
+.pulse-particles {
   z-index: -1;
   overflow: hidden;
-  pointer-events: none;
+}
+
+.pulse-hero,
+.pulse-background ~ main,
+.pulse-background ~ .pulse-footer {
+  position: relative;
+}
+
+.pulse-background ~ main,
+.pulse-background ~ .pulse-footer {
+  z-index: 1;
 }
 
 .pulse-particles span {
@@ -141,20 +163,23 @@ body {
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: #00ffff;
-  box-shadow: 0 0 10px #00ffff;
+  background: #66ffff;
+  box-shadow: 0 0 13px #00ffff;
   animation: pulse-drift var(--duration) var(--delay) ease-in-out infinite
     alternate;
 }
 
 @keyframes pulse-drift {
   from {
-    transform: translate3d(-15px, 35px, 0);
-    opacity: 0.15;
+    transform: translate(
+      calc(-1 * var(--drift-x)),
+      calc(-1 * var(--drift-y))
+    );
+    opacity: 0.27;
   }
   to {
-    transform: translate3d(25px, -65px, 0);
-    opacity: 0.7;
+    transform: translate(var(--drift-x), var(--drift-y));
+    opacity: 0.84;
   }
 }
 
@@ -330,7 +355,7 @@ section[aria-labelledby="add-artist-heading"] button:disabled {
 @media (prefers-reduced-motion: reduce) {
   .pulse-particles span {
     animation: none;
-    opacity: 0.3;
+    opacity: 0.42;
   }
 
   .catalog-card {
